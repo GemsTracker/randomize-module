@@ -88,7 +88,7 @@ class RandomizationAssignment
             ->where(['grb_block_id' =>  $this->_blockId]);
         
         $this->_gemsData = $this->resultFetcher->fetchRow($select);
-        $this->exists    = (boolean) isset($this->_gemsData['grb_block_id']);
+        $this->exists    = isset($this->_gemsData['grb_block_id']);
         
         return $this;
     }
