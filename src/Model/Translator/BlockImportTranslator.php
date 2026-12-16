@@ -63,9 +63,6 @@ class BlockImportTranslator extends ModelTranslatorAbstract
     }
 
     /**
-     * Temp function to overrule incorrect MUtil 1.9.0 
-     * 
-     * @deprecated since 1.9.1 
      * @param string $elementName
      * @param mixed $index
      * @param mixed $value
@@ -78,18 +75,6 @@ class BlockImportTranslator extends ModelTranslatorAbstract
             $options[$index] = $value;
             $targetMetaModel->set($elementName, 'multiOptions', $options);
         }
-
-        /*$element = $this->targetForm->getElement($elementName);
-        if ($element instanceof \Zend_Form_Element_Multi) {
-            $element->addMultiOption($index, $value);
-
-            $validator = $element->getValidator('InArray');
-            if ($validator instanceof InArray) {
-                $haystack   = $validator->getHaystack();
-                $haystack[] = $index; // Validator contains only choice
-                $validator->setHaystack($haystack);
-            }
-        }*/
     }
     
     /**

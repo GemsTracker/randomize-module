@@ -164,7 +164,7 @@ class BlockRandomizationModel extends GemsJoinModel
         return $this;
     }
 
-    public function save(array $newValues, array $filter = null, array $saveTables = null): array
+    public function save(array $newValues, ?array $filter = null, ?array $saveTables = null): array
     {
         if (! (isset($newValues['grb_value_order']) && $newValues['grb_value_order'])) {
             if (isset($newValues['grb_study_id'])) {

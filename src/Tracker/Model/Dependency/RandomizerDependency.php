@@ -12,7 +12,8 @@
 namespace GemsRandomizer\Tracker\Model\Dependency;
 
 use GemsRandomizer\Repository\RandomRepository;
-use MUtil\Model\Dependency\DependencyAbstract;
+use Zalt\Base\TranslatorInterface;
+use Zalt\Model\Dependency\DependencyAbstract;
 use Zalt\Validator\Model\CheckedItemsRangeValidator;
 
 /**
@@ -31,7 +32,7 @@ class RandomizerDependency extends DependencyAbstract
      *
      * @var array
      */
-    protected $_defaultEffects = [
+    protected array $_defaultEffects = [
         'description',
         'elementClass',
         'label',
@@ -49,7 +50,7 @@ class RandomizerDependency extends DependencyAbstract
      *
      * @var array Of name => name
      */
-    protected $_dependentOn = ['gtf_field_type', 'gtf_field_values'];
+    protected array $_dependentOn = ['gtf_field_type', 'gtf_field_values'];
 
     /**
      * Array of name => array(setting => setting) of fields with settings changed by this dependency
@@ -58,7 +59,7 @@ class RandomizerDependency extends DependencyAbstract
      *
      * @var array of name => array(setting => setting)
      */
-    protected $_effecteds = [
+    protected array $_effecteds = [
         'gtf_required' => ['elementClass', 'value'],
         'gtf_readonly' => ['elementClass', 'value'],
         'htmlCalc'     => ['elementClass', 'label'],
@@ -66,10 +67,11 @@ class RandomizerDependency extends DependencyAbstract
     ];
 
     public function __construct(
+        TranslatorInterface $translate,
         protected readonly RandomRepository $randomRepository
-        )
+    )
     {
-        parent::__construct();
+        parent::__construct($translate);
     }
 
     /**
